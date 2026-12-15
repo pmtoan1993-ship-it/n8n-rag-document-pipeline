@@ -1,0 +1,31 @@
+[
+  {
+    "chunkId": "c9f1a02b8e_chunk_0",
+    "chunkIndex": 0,
+    "source": "https://example.com/quarterly-metrics.docx",
+    "fileName": "quarterly-metrics.docx",
+    "fileType": "docx",
+    "page": 1,
+    "headingPath": [
+      "Q4 Operating Summary",
+      "Key Metrics"
+    ],
+    "tokens": 68,
+    "text": "# Q4 Operating Summary\n\n## Key Metrics\n\n| Segment | Revenue | YoY Growth | Gross Margin |\n| --- | --- | --- | --- |\n| Self-Serve | $420,000 | +38% | 84% |\n| Enterprise | $810,000 | +22% | 79% |\n| Total | $1,230,000 | +27% | 81% |"
+  },
+  {
+    "chunkId": "c9f1a02b8e_chunk_1",
+    "chunkIndex": 1,
+    "source": "https://example.com/quarterly-metrics.docx",
+    "fileName": "quarterly-metrics.docx",
+    "fileType": "docx",
+    "page": 1,
+    "headingPath": [
+      "Q4 Operating Summary",
+      "Key Metrics",
+      "Notes"
+    ],
+    "tokens": 41,
+    "text": "### Notes\n\nTable boundaries are kept intact in the preceding chunk so downstream vector search never loses column headers during retrieval."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "apify-doc-to-rag": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "toanpham1993/doc-to-rag-markdown-chunker"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}

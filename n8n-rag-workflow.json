@@ -1,0 +1,113 @@
+{
+  "name": "Document URL to Vector DB RAG Pipeline (Apify Doc-to-RAG Chunker)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ingest-document",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook (Receive Document URL)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/toanpham1993~doc-to-rag-markdown-chunker/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"fileUrls\": [\"{{ $json.body.fileUrl }}\"],\n  \"outputMode\": \"per_chunk\",\n  \"chunkSize\": 512,\n  \"chunkOverlap\": 64,\n  \"extractTables\": true,\n  \"maxPagesPerRun\": 100\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-convert",
+      "name": "Apify: Document to RAG Chunks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "chunk-id",
+              "name": "id",
+              "value": "={{ $json.chunkId }}",
+              "type": "string"
+            },
+            {
+              "id": "chunk-text",
+              "name": "content",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "chunk-meta",
+              "name": "metadata",
+              "value": "={{ { source: $json.source, fileName: $json.fileName, fileType: $json.fileType, page: $json.page, headingPath: $json.headingPath, tokens: $json.tokens } }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "format-for-vector-db",
+      "name": "Map Chunk for Vector Store (Qdrant / Supabase / Pinecone)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook (Receive Document URL)": {
+      "main": [
+        [
+          {
+            "node": "Apify: Document to RAG Chunks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Document to RAG Chunks": {
+      "main": [
+        [
+          {
+            "node": "Map Chunk for Vector Store (Qdrant / Supabase / Pinecone)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
